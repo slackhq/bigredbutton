@@ -126,7 +126,9 @@ async def get_me(user: GetUserDep):
 @app.get("/api/failures", response_model=FailuresResponse)
 async def get_failures(
     user: GetUserDep,
-    clear_window: str = Query(default="1_hour", enum=list(clear_windows.keys())),
+    clear_window: str = Query(
+        default="1_hour", json_schema_extra={"enum": list(clear_windows.keys())}
+    ),
     tags: list[str] = Query(..., min_length=1),
     dag_id: Optional[str] = Query(default=None),
 ):
@@ -213,7 +215,9 @@ async def clear_failures(req: ClearRequest, user: RequiresDagEditDep):
 @app.get("/api/admin/failures", response_model=FailuresResponse)
 async def get_failures_admin(
     user: RequiresAdminDep,
-    clear_window: str = Query(default="1_hour", enum=list(clear_windows.keys())),
+    clear_window: str = Query(
+        default="1_hour", json_schema_extra={"enum": list(clear_windows.keys())}
+    ),
     tags: Optional[list[str]] = Query(default=None),
     dag_id: Optional[str] = Query(default=None),
 ):
